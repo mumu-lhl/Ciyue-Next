@@ -22,7 +22,9 @@ class DictionaryRepository(private val dictionaryService: DictionaryService) {
             val readers = mutableMapOf<Long, MDictReader>()
             selectedDictionaries.forEach { dictionary ->
                 try {
-                    readers[dictionary.id] = MDictReader(dictionary.path)
+                    val reader = MDictReader(dictionary.path)
+                    reader.initDict()
+                    readers[dictionary.id] = reader
                 } catch (e: Exception) {
                     // TODO: Handle exceptions, e.g. by logging or notifying the user
                 }

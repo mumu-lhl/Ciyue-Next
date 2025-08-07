@@ -7,6 +7,7 @@ import org.eu.mumulhl.ciyue.next.services.DictionaryService
 import org.koin.core.module.dsl.singleOf
 import org.eu.mumulhl.ciyue.next.viewModels.DictionaryManagementViewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.eu.mumulhl.ciyue.next.viewModels.HomeViewModel
 
 val appModule = module {
     single { DatabaseDriverFactory().createDriver() }
@@ -16,4 +17,5 @@ val appModule = module {
     singleOf(::DictionaryRepository)
 
     viewModelOf(::DictionaryManagementViewModel)
+    viewModelOf(::HomeViewModel)
 }
