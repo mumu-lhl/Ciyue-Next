@@ -28,3 +28,8 @@ toggleDictionarySelection:
 UPDATE Dictionary
 SET selected = CASE WHEN selected = 1 THEN 0 ELSE 1 END
 WHERE id = ?;
+
+selectById:
+SELECT *
+FROM Dictionary
+WHERE id = ?;

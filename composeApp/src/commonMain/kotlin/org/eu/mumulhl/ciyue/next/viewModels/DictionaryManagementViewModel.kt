@@ -12,7 +12,12 @@ import org.eu.mumulhl.ciyue.next.services.DictionaryRepository
 import org.eu.mumulhl.ciyue.next.db.Dictionary
 import kotlinx.coroutines.flow.asStateFlow
 
-class DictionaryManagementViewModel(private val dictionaryRepository: DictionaryRepository) :
+import org.eu.mumulhl.ciyue.next.services.DictionaryService
+
+class DictionaryManagementViewModel(
+    private val dictionaryRepository: DictionaryRepository,
+    private val dictionaryService: DictionaryService,
+) :
     ViewModel() {
     private val _selectedFiles = MutableStateFlow<List<String>>(emptyList())
     val selectedFiles: StateFlow<List<String>> = _selectedFiles
@@ -68,6 +73,14 @@ class DictionaryManagementViewModel(private val dictionaryRepository: Dictionary
     fun toggleDictionarySelection(id: Long) {
         viewModelScope.launch {
             dictionaryRepository.toggleDictionarySelection(id)
+            val dictionary = dictionaryRepository.selectById(id)
+            if (dictionary != null) {
+                if (dictionary.selected) {
+                    dictionaryService.initializeDictionary(dictionary)
+                } else {
+                    dictionaryService.deInitializeDictionary(id)
+                }
+            }
             loadDictionaries()
         }
     }

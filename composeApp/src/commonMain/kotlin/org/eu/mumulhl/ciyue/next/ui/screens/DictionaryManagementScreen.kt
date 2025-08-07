@@ -31,19 +31,20 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+
 import kotlinx.coroutines.launch
-import org.eu.mumulhl.ciyue.next.services.DictionaryRepository
+
 import org.eu.mumulhl.ciyue.next.viewModels.DictionaryManagementViewModel
-import org.koin.compose.koinInject
+
+
+import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DictionaryManagementPage(
     onNavigateBack: () -> Unit,
-    repository: DictionaryRepository = koinInject(),
+    viewModel: DictionaryManagementViewModel = koinViewModel(),
 ) {
-    val viewModel = viewModel { DictionaryManagementViewModel(repository) }
     val dictionaries by viewModel.dictionaries.collectAsState()
     val message by viewModel.message.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }

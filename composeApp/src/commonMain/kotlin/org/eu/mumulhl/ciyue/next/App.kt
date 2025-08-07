@@ -24,12 +24,17 @@ import org.eu.mumulhl.ciyue.next.ui.screens.SettingsScreen
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 
+import org.koin.compose.koinInject
+import org.eu.mumulhl.ciyue.next.services.DictionaryService
+
 @Composable
 @Preview
 fun App() {
     KoinApplication(application = {
         modules(appModule)
     }) {
+        val dictionaryService: DictionaryService = koinInject()
+        dictionaryService.initializeAllSelected()
         MaterialTheme {
             val navController = rememberNavController()
             val navBackStackEntry by navController.currentBackStackEntryAsState()

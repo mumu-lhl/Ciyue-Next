@@ -1,43 +1,60 @@
 package org.eu.mumulhl.ciyue.next.services
 
-import org.eu.mumulhl.ciyue.next.Database
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import org.eu.mumulhl.ciyue.next.MDictReader
 import org.eu.mumulhl.ciyue.next.db.Dictionary
 
-interface DictionaryRepository {
-    fun selectAll(): List<Dictionary>
+class DictionaryService(private val dictionaryRepository: DictionaryRepository) {
+    private val _initializedDictionaries = MutableStateFlow<Map<Long, MDictReader>>(emptyMap())
+    val initializedDictionaries = _initializedDictionaries.asStateFlow()
 
-    fun insert(path: String, name: String)
+    private val serviceScope = CoroutineScope(Dispatchers.Default + Job())
 
-    fun deleteById(id: Int)
-
-    fun existWithPath(path: String): Boolean
-
-    fun toggleDictionarySelection(id: Long)
-}
-
-class DictionaryRepositoryImpl(private val database: Database) : DictionaryRepository {
-    override fun selectAll(): List<Dictionary> {
-        return database.dictionaryQueries.selectAll().executeAsList()
-    }
-
-    override fun insert(path: String, name: String) {
-        database.dictionaryQueries.insert(path, name)
-    }
-
-    override fun deleteById(id: Int) {
-        database.dictionaryQueries.deleteById(id.toLong())
-    }
-
-    override fun existWithPath(path: String): Boolean {
-        try {
-            database.dictionaryQueries.existWithPath(path).executeAsOne()
-            return true
-        } catch (e: NullPointerException) {
-            return false
+    fun initializeAllSelected() {
+        serviceScope.launch {
+            val selectedDictionaries = dictionaryRepository.selectAll().filter { it.selected }
+            val readers = mutableMapOf<Long, MDictReader>()
+            selectedDictionaries.forEach { dictionary ->
+                try {
+                    readers[dictionary.id] = MDictReader(dictionary.path)
+                } catch (e: Exception) {
+                    // TODO: Handle exceptions, e.g. by logging or notifying the user
+                }
+            }
+            _initializedDictionaries.value = readers
         }
     }
 
-    override fun toggleDictionarySelection(id: Long) {
-        database.dictionaryQueries.toggleDictionarySelection(id)
+    fun initializeDictionary(dictionary: Dictionary) {
+        if (_initializedDictionaries.value.containsKey(dictionary.id)) return
+        serviceScope.launch {
+            try {
+                val reader = MDictReader(dictionary.path)
+                _initializedDictionaries.value = _initializedDictionaries.value + (dictionary.id to reader)
+            } catch (e: Exception) {
+                // TODO: Handle exceptions
+            }
+        }
+    }
+
+    fun deInitializeDictionary(id: Long) {
+        if (!_initializedDictionaries.value.containsKey(id)) return
+        _initializedDictionaries.value = _initializedDictionaries.value - id
+    }
+
+    fun search(query: String): List<String> {
+        val results = mutableListOf<String>()
+        _initializedDictionaries.value.forEach { (id, reader) ->
+            val searchResults = reader.search(query)
+            if (searchResults.isNotEmpty()) {
+                results.addAll(searchResults)
+            }
+        }
+        return results
     }
 }
