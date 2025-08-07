@@ -12,7 +12,7 @@ interface DictionaryRepository {
 
     fun existWithPath(path: String): Boolean
 
-    fun selectDictionary(id: Long)
+    fun toggleDictionarySelection(id: Long)
 }
 
 class DictionaryRepositoryImpl(private val database: Database) : DictionaryRepository {
@@ -37,10 +37,7 @@ class DictionaryRepositoryImpl(private val database: Database) : DictionaryRepos
         }
     }
 
-    override fun selectDictionary(id: Long) {
-        database.transaction {
-            database.dictionaryQueries.deselectAllDictionaries()
-            database.dictionaryQueries.selectDictionary(id)
-        }
+    override fun toggleDictionarySelection(id: Long) {
+        database.dictionaryQueries.toggleDictionarySelection(id)
     }
 }

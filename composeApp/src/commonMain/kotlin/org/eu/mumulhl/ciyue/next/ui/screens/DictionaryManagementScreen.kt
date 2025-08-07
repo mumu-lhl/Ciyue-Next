@@ -1,5 +1,6 @@
 package org.eu.mumulhl.ciyue.next.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -75,12 +77,19 @@ fun DictionaryManagementPage(
             items(dictionaries) { dictionary ->
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp, horizontal = 8.dp)
+                        .clickable {
+                            viewModel.toggleDictionarySelection(dictionary.id)
+                        }
                 ) {
                     Row(
                         modifier = Modifier.padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
+                        Checkbox(
+                            checked = dictionary.selected,
+                            onCheckedChange = { viewModel.toggleDictionarySelection(dictionary.id) }
+                        )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = dictionary.name)
                         }

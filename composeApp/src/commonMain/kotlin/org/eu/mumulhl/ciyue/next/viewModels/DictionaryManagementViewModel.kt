@@ -65,9 +65,9 @@ class DictionaryManagementViewModel(private val dictionaryRepository: Dictionary
         }
     }
 
-    fun selectDictionary(id: Long) {
+    fun toggleDictionarySelection(id: Long) {
         viewModelScope.launch {
-            dictionaryRepository.selectDictionary(id)
+            dictionaryRepository.toggleDictionarySelection(id)
             loadDictionaries()
         }
     }

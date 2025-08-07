@@ -1,3 +1,5 @@
+import kotlin.Boolean;
+
 CREATE TABLE Dictionary (
     id INTEGER NOT NULL PRIMARY KEY,
     path TEXT NOT NULL UNIQUE,
@@ -22,11 +24,7 @@ SELECT *
 FROM Dictionary
 WHERE  path = ?;
 
-selectDictionary:
+toggleDictionarySelection:
 UPDATE Dictionary
-SET selected = 1
+SET selected = CASE WHEN selected = 1 THEN 0 ELSE 1 END
 WHERE id = ?;
-
-deselectAllDictionaries:
-UPDATE Dictionary
-SET selected = 0;
