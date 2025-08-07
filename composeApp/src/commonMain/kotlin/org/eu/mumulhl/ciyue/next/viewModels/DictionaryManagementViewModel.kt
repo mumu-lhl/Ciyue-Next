@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import org.eu.mumulhl.ciyue.next.Platform
-import org.eu.mumulhl.ciyue.next.services.DictionaryRepository
+import org.eu.mumulhl.ciyue.next.repositories.DictionaryRepository
 
 
 import org.eu.mumulhl.ciyue.next.db.Dictionary
@@ -34,7 +34,7 @@ class DictionaryManagementViewModel(
 
     private fun loadDictionaries() {
         viewModelScope.launch {
-            _dictionaries.value = dictionaryRepository.selectAll()
+            _dictionaries.value = dictionaryService.selectAll()
         }
     }
 
@@ -51,12 +51,12 @@ class DictionaryManagementViewModel(
 
     private fun addDictionary(path: String) {
         viewModelScope.launch {
-            if (dictionaryRepository.existWithPath(path)) {
+            if (dictionaryService.existWithPath(path)) {
                 _message.value = "词典 $path 已存在"
             } else {
                 val name =
                     path.substringAfterLast('/').substringAfterLast('\\').dropLast(".mdx".length)
-                dictionaryRepository.insert(path, name)
+                dictionaryService.insert(path, name)
                 _message.value = "词典 $name 已添加"
                 loadDictionaries()
             }
@@ -65,20 +65,20 @@ class DictionaryManagementViewModel(
 
     fun deleteDictionary(id: Int) {
         viewModelScope.launch {
-            dictionaryRepository.deleteById(id)
+            dictionaryService.deleteById(id)
             loadDictionaries()
         }
     }
 
     fun toggleDictionarySelection(id: Long) {
         viewModelScope.launch {
-            dictionaryRepository.toggleDictionarySelection(id)
-            val dictionary = dictionaryRepository.selectById(id)
+            dictionaryService.toggleDictionarySelection(id)
+            val dictionary = dictionaryService.selectById(id)
             if (dictionary != null) {
                 if (dictionary.selected) {
-                    dictionaryService.initializeDictionary(dictionary)
+                    dictionaryRepository.initializeDictionary(dictionary)
                 } else {
-                    dictionaryService.deInitializeDictionary(id)
+                    dictionaryRepository.deInitializeDictionary(id)
                 }
             }
             loadDictionaries()

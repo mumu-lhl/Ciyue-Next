@@ -17,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import org.eu.mumulhl.ciyue.next.repositories.DictionaryRepository
 import org.eu.mumulhl.ciyue.next.ui.navigation.Screen
 import org.eu.mumulhl.ciyue.next.ui.screens.DictionaryManagementPage
 import org.eu.mumulhl.ciyue.next.ui.screens.HomeScreen
@@ -25,7 +26,6 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 
 import org.koin.compose.koinInject
-import org.eu.mumulhl.ciyue.next.services.DictionaryService
 
 @Composable
 @Preview
@@ -33,8 +33,8 @@ fun App() {
     KoinApplication(application = {
         modules(appModule)
     }) {
-        val dictionaryService: DictionaryService = koinInject()
-        dictionaryService.initializeAllSelected()
+        val dictionaryRepository: DictionaryRepository = koinInject()
+        dictionaryRepository.initializeAllSelected()
         MaterialTheme {
             val navController = rememberNavController()
             val navBackStackEntry by navController.currentBackStackEntryAsState()
