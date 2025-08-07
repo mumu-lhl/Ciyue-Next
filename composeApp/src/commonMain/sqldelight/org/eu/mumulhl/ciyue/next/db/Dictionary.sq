@@ -1,0 +1,32 @@
+CREATE TABLE Dictionary (
+    id INTEGER NOT NULL PRIMARY KEY,
+    path TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    selected INTEGER AS Boolean NOT NULL DEFAULT 0
+);
+
+selectAll:
+SELECT *
+FROM Dictionary;
+
+insert:
+INSERT OR IGNORE INTO Dictionary(path, name)
+VALUES (?, ?);
+
+deleteById:
+DELETE FROM Dictionary
+WHERE id = ?;
+
+existWithPath:
+SELECT *
+FROM Dictionary
+WHERE  path = ?;
+
+selectDictionary:
+UPDATE Dictionary
+SET selected = 1
+WHERE id = ?;
+
+deselectAllDictionaries:
+UPDATE Dictionary
+SET selected = 0;
