@@ -9,7 +9,8 @@ import org.eu.mumulhl.ciyue.next.repositories.DictionaryRepository
 
 class WordDisplayViewModel(
     private val dictionaryRepository: DictionaryRepository,
-    private val word: String
+    private val word: String,
+    private val dictionaryId: Long,
 ) : ViewModel() {
 
     private val _definition = MutableStateFlow<String?>(null)
@@ -21,7 +22,7 @@ class WordDisplayViewModel(
 
     private fun getDefinition() {
         viewModelScope.launch {
-            _definition.value = dictionaryRepository.getDefinition(word)
+            _definition.value = dictionaryRepository.getDefinition(word, dictionaryId)
         }
     }
 }

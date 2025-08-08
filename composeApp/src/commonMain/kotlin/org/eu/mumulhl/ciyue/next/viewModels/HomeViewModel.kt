@@ -11,7 +11,7 @@ class HomeViewModel(private val dictionaryRepository: DictionaryRepository) : Vi
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
 
-    private val _searchResults = MutableStateFlow<List<String>>(emptyList())
+    private val _searchResults = MutableStateFlow<List<Pair<String, Long>>>(emptyList())
     val searchResults = _searchResults.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)

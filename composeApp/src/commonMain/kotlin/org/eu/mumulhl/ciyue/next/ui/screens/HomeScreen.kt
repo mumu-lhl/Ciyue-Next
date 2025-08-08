@@ -34,7 +34,7 @@ import org.koin.compose.koinInject
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel = koinInject(),
-    onNavigateToWordDisplay: (String) -> Unit
+    onNavigateToWordDisplay: (String, Long) -> Unit
 ) {
     val searchQuery by viewModel.searchQuery.collectAsState()
     val searchResults by viewModel.searchResults.collectAsState()
@@ -72,11 +72,11 @@ fun HomeScreen(
                     CircularProgressIndicator(modifier = Modifier.padding(top = 16.dp))
                 } else {
                     LazyColumn(modifier = Modifier.padding(top = 16.dp)) {
-                        items(searchResults) { result ->
+                        items(searchResults) { (word, dictionaryId) ->
                             ListItem(
-                                headlineContent = { Text(result) },
+                                headlineContent = { Text(word) },
                                 modifier = Modifier.clickable {
-                                    onNavigateToWordDisplay(result)
+                                    onNavigateToWordDisplay(word, dictionaryId)
                                     active = false
                                     keyboardController?.hide()
                                 },

@@ -63,8 +63,8 @@ fun MainScreen(mainNavController: NavHostController) {
         ) {
             composable(Screen.Home.route) {
                 HomeScreen(
-                    onNavigateToWordDisplay = { word ->
-                        mainNavController.navigate(Screen.WordDisplay.createRoute(word))
+                    onNavigateToWordDisplay = { word, dictionaryId ->
+                        mainNavController.navigate(Screen.WordDisplay.createRoute(word, dictionaryId))
                     }
                 )
             }

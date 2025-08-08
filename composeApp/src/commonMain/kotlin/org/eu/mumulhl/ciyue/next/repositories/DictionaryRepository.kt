@@ -50,19 +50,20 @@ class DictionaryRepository(private val dictionaryService: DictionaryService) {
         _initializedDictionaries.value = _initializedDictionaries.value - id
     }
 
-    fun search(query: String): List<String> {
-        val results = mutableListOf<String>()
+    fun search(query: String): List<Pair<String, Long>> {
+        val results = mutableListOf<Pair<String, Long>>()
         _initializedDictionaries.value.forEach { (id, reader) ->
             val searchResults = reader.search(query, limit = 30)
             if (searchResults.isNotEmpty()) {
-                results.addAll(searchResults)
+                results.addAll(searchResults.map { it to id })
             }
         }
         return results
     }
 
-    suspend fun getDefinition(word: String): String? {
-        for ((_, reader) in _initializedDictionaries.value) {
+    suspend fun getDefinition(word: String, dictionaryId: Long): String? {
+        val reader = _initializedDictionaries.value[dictionaryId]
+        if (reader != null) {
             val recordOffsetInfo = reader.locate(word)
             if (recordOffsetInfo != null) {
                 return reader.readOneMdx(recordOffsetInfo)

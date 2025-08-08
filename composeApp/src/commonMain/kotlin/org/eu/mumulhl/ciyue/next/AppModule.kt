@@ -20,5 +20,5 @@ val appModule = module {
 
     viewModelOf(::DictionaryManagementViewModel)
     viewModelOf(::HomeViewModel)
-    viewModel { (word: String) -> WordDisplayViewModel(get(), word) }
+    viewModel { (word: String, dictionaryId: Long) -> WordDisplayViewModel(get(), word, dictionaryId) }
 }

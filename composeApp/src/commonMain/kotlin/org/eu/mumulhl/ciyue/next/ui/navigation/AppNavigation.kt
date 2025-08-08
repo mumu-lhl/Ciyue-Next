@@ -27,12 +27,18 @@ fun AppNavigation(navController: NavHostController, modifier: Modifier = Modifie
         composable(
             Screen.WordDisplay.route,
             arguments = listOf(
-                navArgument("word") { type = NavType.StringType }
+                navArgument("word") { type = NavType.StringType },
+                navArgument("dictionaryId") { type = NavType.LongType }
             )
         ) { backStackEntry ->
             val word = backStackEntry.savedStateHandle.get<String>("word")
-            if (word != null) {
-                WordDisplayScreen(onNavigateBack = { navController.popBackStack() }, word)
+            val dictionaryId = backStackEntry.savedStateHandle.get<Long>("dictionaryId")
+            if (word != null && dictionaryId != null) {
+                WordDisplayScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    word = word,
+                    dictionaryId = dictionaryId
+                )
             }
         }
     }

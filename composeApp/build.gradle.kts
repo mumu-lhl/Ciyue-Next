@@ -18,7 +18,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_21)
         }
     }
-    
+
     listOf(
         iosX64(),
         iosArm64(),
@@ -29,9 +29,9 @@ kotlin {
             isStatic = true
         }
     }
-    
+
     jvm()
-    
+
     sourceSets {
         val commonJvmAndroid = create("commonJvmAndroid") {
             dependsOn(commonMain.get())
@@ -80,6 +80,28 @@ kotlin {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutinesSwing)
                 implementation(libs.sqldelight.jvm)
+
+                val os = System.getProperty("os.name").lowercase()
+                val arch = System.getProperty("os.arch").lowercase()
+
+                val classifier = when {
+                    "windows" in os -> "win"
+                    "mac" in os -> {
+                        if (arch == "aarch64") "mac-aarch64" else "mac"
+                    }
+
+                    "linux" in os -> "linux"
+                    else -> error("Unsupported OS for JavaFX: $os")
+                }
+
+                val javafxVersion = "21.0.2"
+
+                implementation("org.openjfx:javafx-base:$javafxVersion:$classifier")
+                implementation("org.openjfx:javafx-graphics:$javafxVersion:$classifier")
+                implementation("org.openjfx:javafx-controls:$javafxVersion:$classifier")
+                implementation("org.openjfx:javafx-web:$javafxVersion:$classifier")
+                implementation("org.openjfx:javafx-swing:$javafxVersion:$classifier")
+                implementation("org.openjfx:javafx-media:$javafxVersion:$classifier")
             }
         }
     }

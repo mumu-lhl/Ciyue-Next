@@ -1,5 +1,6 @@
 package org.eu.mumulhl.ciyue.next.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -11,6 +12,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import org.eu.mumulhl.ciyue.next.ui.components.WebView
 import org.eu.mumulhl.ciyue.next.viewModels.WordDisplayViewModel
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
@@ -20,7 +23,8 @@ import org.koin.core.parameter.parametersOf
 fun WordDisplayScreen(
     onNavigateBack: () -> Unit,
     word: String,
-    viewModel: WordDisplayViewModel = koinInject(parameters = { parametersOf(word) })
+    dictionaryId: Long,
+    viewModel: WordDisplayViewModel = koinInject(parameters = { parametersOf(word, dictionaryId) })
 ) {
     val definition by viewModel.definition.collectAsState()
 
@@ -34,8 +38,11 @@ fun WordDisplayScreen(
             }
         })
     }) {
-        Text(
-            definition ?: "Loading..."
+        WebView(
+            modifier = Modifier.fillMaxSize(),
+            htmlContent = definition,
+            dictionaryId = dictionaryId,
         )
     }
 }
+
