@@ -27,12 +27,18 @@ import org.koin.compose.KoinApplication
 
 import org.koin.compose.koinInject
 
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import org.eu.mumulhl.ciyue.next.ui.screens.WordDisplayScreen
+
 @Composable
 @Preview
 fun App() {
-    KoinApplication(application = {
-        modules(appModule)
-    }) {
+    KoinApplication(
+        application = {
+            modules(appModule)
+        }
+    ) {
         val dictionaryRepository: DictionaryRepository = koinInject()
         dictionaryRepository.initializeAllSelected()
         MaterialTheme {
@@ -47,7 +53,8 @@ fun App() {
                             NavigationBarItem(
                                 icon = {
                                     Icon(
-                                        Icons.Default.Home, contentDescription = "Home"
+                                        Icons.Default.Home,
+                                        contentDescription = "Home"
                                     )
                                 },
                                 label = { Text("Home") },
@@ -57,11 +64,13 @@ fun App() {
                                         popUpTo(navController.graph.startDestinationId)
                                         launchSingleTop = true
                                     }
-                                })
+                                }
+                            )
                             NavigationBarItem(
                                 icon = {
                                     Icon(
-                                        Icons.Default.Settings, contentDescription = "Settings"
+                                        Icons.Default.Settings,
+                                        contentDescription = "Settings"
                                     )
                                 },
                                 label = { Text("Settings") },
@@ -71,27 +80,46 @@ fun App() {
                                         popUpTo(navController.graph.startDestinationId)
                                         launchSingleTop = true
                                     }
-                                })
+                                }
+                            )
                         }
                     }
-                }) { innerPadding ->
+                }
+            ) { innerPadding ->
                 NavHost(
                     navController = navController,
                     startDestination = Screen.Home.route,
                     modifier = Modifier.padding(innerPadding)
                 ) {
                     composable(Screen.Home.route) {
-                        HomeScreen()
+                        HomeScreen(
+                            onNavigateToWordDisplay = { word ->
+                                navController.navigate(Screen.WordDisplay.createRoute(word))
+                            }
+                        )
                     }
                     composable(Screen.Settings.route) {
-                        SettingsScreen(onNavigateToDictionaryManagement = {
-                            navController.navigate(
-                                Screen.DictionaryManagement.route
-                            )
-                        })
+                        SettingsScreen(
+                            onNavigateToDictionaryManagement = {
+                                navController.navigate(
+                                    Screen.DictionaryManagement.route
+                                )
+                            }
+                        )
                     }
                     composable(Screen.DictionaryManagement.route) {
                         DictionaryManagementPage(onNavigateBack = { navController.popBackStack() })
+                    }
+                    composable(
+                        Screen.WordDisplay.route,
+                        arguments = listOf(
+                            navArgument("word") { type = NavType.StringType }
+                        )
+                    ) { backStackEntry ->
+                        val word = backStackEntry.savedStateHandle.get<String>("word")
+                        if (word != null) {
+                            WordDisplayScreen(word)
+                        }
                     }
                 }
             }

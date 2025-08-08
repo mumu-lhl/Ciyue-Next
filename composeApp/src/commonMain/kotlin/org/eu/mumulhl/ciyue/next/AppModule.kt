@@ -8,6 +8,8 @@ import org.koin.core.module.dsl.singleOf
 import org.eu.mumulhl.ciyue.next.viewModels.DictionaryManagementViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.eu.mumulhl.ciyue.next.viewModels.HomeViewModel
+import org.eu.mumulhl.ciyue.next.viewModels.WordDisplayViewModel
+import org.koin.core.module.dsl.viewModel
 
 val appModule = module {
     single { DatabaseDriverFactory().createDriver() }
@@ -18,4 +20,5 @@ val appModule = module {
 
     viewModelOf(::DictionaryManagementViewModel)
     viewModelOf(::HomeViewModel)
+    viewModel { (word: String) -> WordDisplayViewModel(get(), word) }
 }

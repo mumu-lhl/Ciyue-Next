@@ -23,9 +23,14 @@ import androidx.compose.ui.unit.dp
 import org.eu.mumulhl.ciyue.next.viewModels.HomeViewModel
 import org.koin.compose.koinInject
 
+import androidx.compose.foundation.clickable
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = koinInject()) {
+fun HomeScreen(
+    viewModel: HomeViewModel = koinInject(),
+    onNavigateToWordDisplay: (String) -> Unit
+) {
     val searchQuery by viewModel.searchQuery.collectAsState()
     val searchResults by viewModel.searchResults.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -47,7 +52,10 @@ fun HomeScreen(viewModel: HomeViewModel = koinInject()) {
             } else {
                 LazyColumn(modifier = Modifier.padding(top = 16.dp)) {
                     items(searchResults) { result ->
-                        Text(result, modifier = Modifier.padding(vertical = 8.dp))
+                        Text(
+                            result,
+                            modifier = Modifier.padding(vertical = 8.dp)
+                                .clickable { onNavigateToWordDisplay(result) })
                     }
                 }
             }

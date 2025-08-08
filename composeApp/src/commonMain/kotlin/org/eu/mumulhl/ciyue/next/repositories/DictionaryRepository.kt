@@ -60,4 +60,14 @@ class DictionaryRepository(private val dictionaryService: DictionaryService) {
         }
         return results
     }
+
+    suspend fun getDefinition(word: String): String? {
+        for ((_, reader) in _initializedDictionaries.value) {
+            val recordOffsetInfo = reader.locate(word)
+            if (recordOffsetInfo != null) {
+                return reader.readOneMdx(recordOffsetInfo)
+            }
+        }
+        return null
+    }
 }
