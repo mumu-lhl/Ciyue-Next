@@ -144,7 +144,8 @@ compose.desktop {
         mainClass = "org.eu.mumulhl.ciyue.next.MainKt"
 
         jvmArgs += listOf(
-            "--add-modules", "javafx.controls,javafx.swing,javafx.web"
+//            "--add-modules", "javafx.controls,javafx.swing,javafx.web"
+//            "--add-modules", "javafx.web"
         )
 
         nativeDistributions {
