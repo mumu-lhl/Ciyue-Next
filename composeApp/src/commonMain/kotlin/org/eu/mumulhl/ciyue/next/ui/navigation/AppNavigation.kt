@@ -32,7 +32,7 @@ fun AppNavigation(navController: NavHostController, modifier: Modifier = Modifie
         ) { backStackEntry ->
             val word = backStackEntry.savedStateHandle.get<String>("word")
             if (word != null) {
-                WordDisplayScreen(word)
+                WordDisplayScreen(onNavigateBack = { navController.popBackStack() }, word)
             }
         }
     }

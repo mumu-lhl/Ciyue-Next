@@ -53,7 +53,7 @@ class DictionaryRepository(private val dictionaryService: DictionaryService) {
     fun search(query: String): List<String> {
         val results = mutableListOf<String>()
         _initializedDictionaries.value.forEach { (id, reader) ->
-            val searchResults = reader.search(query)
+            val searchResults = reader.search(query, limit = 30)
             if (searchResults.isNotEmpty()) {
                 results.addAll(searchResults)
             }
