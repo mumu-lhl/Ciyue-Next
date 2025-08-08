@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import org.adman.kmp.webview.KWebView
 import org.eu.mumulhl.ciyue.next.ui.components.WebView
 import org.eu.mumulhl.ciyue.next.viewModels.WordDisplayViewModel
 import org.koin.compose.koinInject
@@ -38,11 +39,12 @@ fun WordDisplayScreen(
             }
         })
     }) {
-        WebView(
-            modifier = Modifier.fillMaxSize(),
-            htmlContent = definition,
-            dictionaryId = dictionaryId,
-        )
+//        WebView(
+//            modifier = Modifier.fillMaxSize(),
+//            htmlContent = definition,
+//            dictionaryId = dictionaryId,
+//        )
+        KWebView(htmlContent = definition)
     }
 }
 

@@ -30,7 +30,7 @@ kotlin {
         }
     }
 
-    jvm()
+    jvm("desktop")
 
     sourceSets {
         val commonJvmAndroid = create("commonJvmAndroid") {
@@ -69,12 +69,13 @@ kotlin {
             implementation(libs.koin.viewmodel.navigation)
             implementation(libs.androidx.datastore)
             implementation(libs.androidx.datastore.preferences)
+            implementation("io.github.shadmanadman:kwebview:1.31.0")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
 
-        val jvmMain by getting {
+        val desktopMain by getting {
             dependsOn(commonJvmAndroid)
             dependencies {
                 implementation(compose.desktop.currentOs)
@@ -141,6 +142,10 @@ dependencies {
 compose.desktop {
     application {
         mainClass = "org.eu.mumulhl.ciyue.next.MainKt"
+
+        jvmArgs += listOf(
+            "--add-modules", "javafx.controls,javafx.swing,javafx.web"
+        )
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
